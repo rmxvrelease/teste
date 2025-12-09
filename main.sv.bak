@@ -1,0 +1,68 @@
+module plus_four(
+  input logic [31:0] in,
+  output logic [31:0] out
+);
+  assign out = in + 32'b100;
+endmodule
+
+module reg32(
+  input logic clk,  
+  input logic [31:0] in,
+  output logic [31:0] out
+);
+  reg [31:0] val;
+  assign out = val;
+  always @(posedge clk) val <= in;
+endmodule
+
+module instruction_memory(
+  input logic clk,
+  input logic [31:0] address,
+  output logic [31:0] instruction
+);
+  reg [31:0] stage1, stage2;
+  always @(posedge clk) begin
+    stage1 <= address + 32'b00011;
+    stage2 <= stage1;
+  end
+  assign instruction = stage2;
+endmodule
+
+module if_stage(
+  input logic clk,
+  input logic pc_manual,
+  input logic [31:0] custom_pc_address,
+  output logic [31:0] cur_pc,
+  output logic [31:0] instruction
+);  
+  wire [31:0] pc_plus_four;
+  reg fast_clk;
+  initial fast_clk = ~clk;
+  reg32 pc_reg(
+    .clk(clk), .in((pc_manual) ? custom_pc_address : pc_plus_four),
+    .out(cur_pc)
+  );
+  plus_four auto_next_pc_generator(.in(cur_pc), .out(pc_plus_four));
+  instruction_memory im(.clk(fast_clk), .address(curr_pc), .instruction(instruction_read));
+  always @(posedge clk) instruction <= instruction_read;
+endmodule
+
+module main(
+  input logic clk,
+  input logic pc_manual,
+  input logic [31:0] custom_pc_address,
+  output logic [31:0] cur_pc,
+  output logic [31:0] instruction
+);  
+  wire [31:0] pc_plus_four;
+  reg fast_clk;
+  initial fast_clk = ~clk;
+  reg32 pc_reg(
+    .clk(clk), .in((pc_manual) ? custom_pc_address : pc_plus_four),
+    .out(cur_pc)
+  );
+  plus_four auto_next_pc_generator(.in(cur_pc), .out(pc_plus_four));
+  instruction_memory im(.clk(fast_clk), .address(curr_pc), .instruction(instruction_read));
+  always @(posedge clk) instruction <= instruction_read;
+endmodule
+

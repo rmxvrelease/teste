@@ -1,0 +1,828 @@
+Analysis & Synthesis report for main
+Mon Dec  8 12:08:08 2025
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Registers Removed During Synthesis
+  9. Removed Registers Triggering Further Register Optimizations
+ 10. General Register Statistics
+ 11. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 12. Port Connectivity Checks: "id_ex_sep:sep2_3"
+ 13. Post-Synthesis Netlist Statistics for Top Partition
+ 14. Elapsed Time Per Partition
+ 15. Analysis & Synthesis Messages
+ 16. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++-----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                      ;
++---------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Mon Dec  8 12:08:08 2025           ;
+; Quartus Prime Version           ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Revision Name                   ; main                                            ;
+; Top-level Entity Name           ; main                                            ;
+; Family                          ; Cyclone V                                       ;
+; Logic utilization (in ALMs)     ; N/A                                             ;
+; Total registers                 ; 1130                                            ;
+; Total pins                      ; 528                                             ;
+; Total virtual pins              ; 0                                               ;
+; Total block memory bits         ; 0                                               ;
+; Total DSP Blocks                ; 0                                               ;
+; Total HSSI RX PCSs              ; 0                                               ;
+; Total HSSI PMA RX Deserializers ; 0                                               ;
+; Total HSSI TX PCSs              ; 0                                               ;
+; Total HSSI PMA TX Serializers   ; 0                                               ;
+; Total PLLs                      ; 0                                               ;
+; Total DLLs                      ; 0                                               ;
++---------------------------------+-------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                             ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                          ; Setting            ; Default Value      ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                          ; 5CSEMA5F31C6       ;                    ;
+; Top-level entity name                                                           ; main               ; main               ;
+; Family name                                                                     ; Cyclone V          ; Cyclone V          ;
+; Use smart compilation                                                           ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation                ; On                 ; On                 ;
+; Enable compact report table                                                     ; Off                ; Off                ;
+; Restructure Multiplexers                                                        ; Auto               ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                ; Off                ;
+; Preserve fewer node names                                                       ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                                   ; Enable             ; Enable             ;
+; Verilog Version                                                                 ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                                    ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                        ; Auto               ; Auto               ;
+; Safe State Machine                                                              ; Off                ; Off                ;
+; Extract Verilog State Machines                                                  ; On                 ; On                 ;
+; Extract VHDL State Machines                                                     ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                 ; On                 ;
+; Parallel Synthesis                                                              ; On                 ; On                 ;
+; DSP Block Balancing                                                             ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                              ; On                 ; On                 ;
+; Power-Up Don't Care                                                             ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+; Remove Duplicate Registers                                                      ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                ; Off                ;
+; Optimization Technique                                                          ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                              ; 70                 ; 70                 ;
+; Auto Carry Chains                                                               ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                ; Off                ;
+; Auto ROM Replacement                                                            ; On                 ; On                 ;
+; Auto RAM Replacement                                                            ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+; Auto Shift Register Replacement                                                 ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                 ; On                 ;
+; Strict RAM Replacement                                                          ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                           ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                 ; On                 ;
+; Report Parameter Settings                                                       ; On                 ; On                 ;
+; Report Source Assignments                                                       ; On                 ; On                 ;
+; Report Connectivity Checks                                                      ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                  ; 3                  ;
+; Power Optimization During Synthesis                                             ; Normal compilation ; Normal compilation ;
+; HDL message level                                                               ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                ; 100                ;
+; Clock MUX Protection                                                            ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                ; Off                ;
+; Block Design Naming                                                             ; Auto               ; Auto               ;
+; SDC constraint protection                                                       ; Off                ; Off                ;
+; Synthesis Effort                                                                ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                 ; On                 ;
+; Automatic Parallel Synthesis                                                    ; On                 ; On                 ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                ; Off                ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 20          ;
+; Maximum allowed            ; 14          ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 14          ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.0%      ;
+;     Processor 3            ;   0.0%      ;
+;     Processor 4            ;   0.0%      ;
+;     Processor 5            ;   0.0%      ;
+;     Processor 6            ;   0.0%      ;
+;     Processor 7            ;   0.0%      ;
+;     Processor 8            ;   0.0%      ;
+;     Processor 9            ;   0.0%      ;
+;     Processor 10           ;   0.0%      ;
+;     Processor 11           ;   0.0%      ;
+;     Processor 12           ;   0.0%      ;
+;     Processors 13-14       ;   0.0%      ;
++----------------------------+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                   ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path               ; Library ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------+---------+
+; main.sv                          ; yes             ; User SystemVerilog HDL File  ; /home/rafa/tudo/materias/oac/teste/main.sv ;         ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------+---------+
+
+
++--------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary            ;
++---------------------------------------------+----------+
+; Resource                                    ; Usage    ;
++---------------------------------------------+----------+
+; Estimate of Logic utilization (ALMs needed) ; 809      ;
+;                                             ;          ;
+; Combinational ALUT usage for logic          ; 638      ;
+;     -- 7 input functions                    ; 2        ;
+;     -- 6 input functions                    ; 331      ;
+;     -- 5 input functions                    ; 97       ;
+;     -- 4 input functions                    ; 37       ;
+;     -- <=3 input functions                  ; 171      ;
+;                                             ;          ;
+; Dedicated logic registers                   ; 1130     ;
+;                                             ;          ;
+; I/O pins                                    ; 528      ;
+;                                             ;          ;
+; Total DSP Blocks                            ; 0        ;
+;                                             ;          ;
+; Maximum fan-out node                        ; clk~reg0 ;
+; Maximum fan-out                             ; 1111     ;
+; Total fan-out                               ; 7172     ;
+; Average fan-out                             ; 2.54     ;
++---------------------------------------------+----------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                            ;
++-------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------+---------------------+--------------+
+; Compilation Hierarchy Node          ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                        ; Entity Name         ; Library Name ;
++-------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------+---------------------+--------------+
+; |main                               ; 638 (2)             ; 1130 (1)                  ; 0                 ; 0          ; 528  ; 0            ; |main                                                      ; main                ; work         ;
+;    |id_stage:id|                    ; 590 (71)            ; 992 (0)                   ; 0                 ; 0          ; 0    ; 0            ; |main|id_stage:id                                          ; id_stage            ; work         ;
+;       |immediate_generator:imd_gen| ; 10 (10)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|id_stage:id|immediate_generator:imd_gen              ; immediate_generator ; work         ;
+;       |register_file:registers|     ; 509 (509)           ; 992 (992)                 ; 0                 ; 0          ; 0    ; 0            ; |main|id_stage:id|register_file:registers                  ; register_file       ; work         ;
+;    |if_id_sep:sep1_2|               ; 0 (0)               ; 43 (43)                   ; 0                 ; 0          ; 0    ; 0            ; |main|if_id_sep:sep1_2                                     ; if_id_sep           ; work         ;
+;    |if_stage:ifs|                   ; 46 (30)             ; 94 (74)                   ; 0                 ; 0          ; 0    ; 0            ; |main|if_stage:ifs                                         ; if_stage            ; work         ;
+;       |instruction_memory:im|       ; 16 (0)              ; 20 (20)                   ; 0                 ; 0          ; 0    ; 0            ; |main|if_stage:ifs|instruction_memory:im                   ; instruction_memory  ; work         ;
+;          |instructions:imod|        ; 16 (16)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |main|if_stage:ifs|instruction_memory:im|instructions:imod ; instructions        ; work         ;
++-------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------+---------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++---------------------------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                                              ;
++---------------------------------------------------------------------+-----------------------------------------------------------+
+; Register name                                                       ; Reason for Removal                                        ;
++---------------------------------------------------------------------+-----------------------------------------------------------+
+; id_ex_sep:sep2_3|immediate_out[0..31]                               ; Stuck at GND due to stuck port data_in                    ;
+; id_ex_sep:sep2_3|sr2_data_out[0..31]                                ; Stuck at GND due to stuck port data_in                    ;
+; id_ex_sep:sep2_3|sr1_data_out[0..31]                                ; Stuck at GND due to stuck port data_in                    ;
+; id_ex_sep:sep2_3|pc_out[0..31]                                      ; Stuck at GND due to stuck port data_in                    ;
+; id_ex_sep:sep2_3|instruction_out[0..31]                             ; Stuck at GND due to stuck port data_in                    ;
+; if_stage:ifs|instruction_memory:im|stage1[8,11..14,16,18,19,23..31] ; Stuck at GND due to stuck port data_in                    ;
+; if_stage:ifs|instruction_memory:im|stage2[8,11..14,16,18,19,23..31] ; Stuck at GND due to stuck port data_in                    ;
+; if_stage:ifs|instruction[8,11..14,16,18,19,23..31]                  ; Stuck at GND due to stuck port data_in                    ;
+; if_id_sep:sep1_2|inst_out[8,11..14,16,18,19,23..31]                 ; Stuck at GND due to stuck port data_in                    ;
+; if_stage:ifs|pc[2]                                                  ; Merged with if_stage:ifs|in_mem[2]                        ;
+; if_stage:ifs|pc[3]                                                  ; Merged with if_stage:ifs|in_mem[3]                        ;
+; if_stage:ifs|pc[4]                                                  ; Merged with if_stage:ifs|in_mem[4]                        ;
+; if_stage:ifs|pc[5]                                                  ; Merged with if_stage:ifs|in_mem[5]                        ;
+; if_stage:ifs|pc[6]                                                  ; Merged with if_stage:ifs|in_mem[6]                        ;
+; if_stage:ifs|pc[7]                                                  ; Merged with if_stage:ifs|in_mem[7]                        ;
+; if_stage:ifs|pc[8]                                                  ; Merged with if_stage:ifs|in_mem[8]                        ;
+; if_stage:ifs|pc[9]                                                  ; Merged with if_stage:ifs|in_mem[9]                        ;
+; if_stage:ifs|pc[10]                                                 ; Merged with if_stage:ifs|in_mem[10]                       ;
+; if_stage:ifs|pc[11]                                                 ; Merged with if_stage:ifs|in_mem[11]                       ;
+; if_stage:ifs|pc[12]                                                 ; Merged with if_stage:ifs|in_mem[12]                       ;
+; if_stage:ifs|pc[13]                                                 ; Merged with if_stage:ifs|in_mem[13]                       ;
+; if_stage:ifs|pc[14]                                                 ; Merged with if_stage:ifs|in_mem[14]                       ;
+; if_stage:ifs|pc[15]                                                 ; Merged with if_stage:ifs|in_mem[15]                       ;
+; if_stage:ifs|pc[16]                                                 ; Merged with if_stage:ifs|in_mem[16]                       ;
+; if_stage:ifs|pc[17]                                                 ; Merged with if_stage:ifs|in_mem[17]                       ;
+; if_stage:ifs|pc[18]                                                 ; Merged with if_stage:ifs|in_mem[18]                       ;
+; if_stage:ifs|pc[19]                                                 ; Merged with if_stage:ifs|in_mem[19]                       ;
+; if_stage:ifs|pc[20]                                                 ; Merged with if_stage:ifs|in_mem[20]                       ;
+; if_stage:ifs|pc[21]                                                 ; Merged with if_stage:ifs|in_mem[21]                       ;
+; if_stage:ifs|pc[22]                                                 ; Merged with if_stage:ifs|in_mem[22]                       ;
+; if_stage:ifs|pc[23]                                                 ; Merged with if_stage:ifs|in_mem[23]                       ;
+; if_stage:ifs|pc[24]                                                 ; Merged with if_stage:ifs|in_mem[24]                       ;
+; if_stage:ifs|pc[25]                                                 ; Merged with if_stage:ifs|in_mem[25]                       ;
+; if_stage:ifs|pc[26]                                                 ; Merged with if_stage:ifs|in_mem[26]                       ;
+; if_stage:ifs|pc[27]                                                 ; Merged with if_stage:ifs|in_mem[27]                       ;
+; if_stage:ifs|pc[28]                                                 ; Merged with if_stage:ifs|in_mem[28]                       ;
+; if_stage:ifs|pc[29]                                                 ; Merged with if_stage:ifs|in_mem[29]                       ;
+; if_stage:ifs|pc[30]                                                 ; Merged with if_stage:ifs|in_mem[30]                       ;
+; if_stage:ifs|pc[31]                                                 ; Merged with if_stage:ifs|in_mem[31]                       ;
+; if_id_sep:sep1_2|inst_out[17]                                       ; Merged with if_id_sep:sep1_2|inst_out[15]                 ;
+; if_id_sep:sep1_2|inst_out[6]                                        ; Merged with if_id_sep:sep1_2|inst_out[5]                  ;
+; if_id_sep:sep1_2|inst_out[1]                                        ; Merged with if_id_sep:sep1_2|inst_out[0]                  ;
+; if_id_sep:sep1_2|inst_out[3]                                        ; Merged with if_id_sep:sep1_2|inst_out[2]                  ;
+; if_stage:ifs|instruction[1]                                         ; Merged with if_stage:ifs|instruction[0]                   ;
+; if_stage:ifs|instruction[3]                                         ; Merged with if_stage:ifs|instruction[2]                   ;
+; if_stage:ifs|instruction[6]                                         ; Merged with if_stage:ifs|instruction[5]                   ;
+; if_stage:ifs|instruction[9]                                         ; Merged with if_stage:ifs|instruction[7]                   ;
+; if_stage:ifs|instruction_memory:im|stage2[1]                        ; Merged with if_stage:ifs|instruction_memory:im|stage2[0]  ;
+; if_stage:ifs|instruction_memory:im|stage2[3]                        ; Merged with if_stage:ifs|instruction_memory:im|stage2[2]  ;
+; if_stage:ifs|instruction_memory:im|stage2[6]                        ; Merged with if_stage:ifs|instruction_memory:im|stage2[5]  ;
+; if_stage:ifs|instruction_memory:im|stage2[9]                        ; Merged with if_stage:ifs|instruction_memory:im|stage2[7]  ;
+; if_stage:ifs|instruction_memory:im|stage1[1]                        ; Merged with if_stage:ifs|instruction_memory:im|stage1[0]  ;
+; if_stage:ifs|instruction_memory:im|stage1[3]                        ; Merged with if_stage:ifs|instruction_memory:im|stage1[2]  ;
+; if_stage:ifs|instruction_memory:im|stage1[6]                        ; Merged with if_stage:ifs|instruction_memory:im|stage1[5]  ;
+; if_stage:ifs|instruction_memory:im|stage1[9]                        ; Merged with if_stage:ifs|instruction_memory:im|stage1[7]  ;
+; if_stage:ifs|instruction_memory:im|stage1[17]                       ; Merged with if_stage:ifs|instruction_memory:im|stage1[15] ;
+; if_stage:ifs|instruction_memory:im|stage2[17]                       ; Merged with if_stage:ifs|instruction_memory:im|stage2[15] ;
+; if_stage:ifs|instruction[17]                                        ; Merged with if_stage:ifs|instruction[15]                  ;
+; if_id_sep:sep1_2|inst_out[9]                                        ; Merged with if_id_sep:sep1_2|inst_out[7]                  ;
+; id_stage:id|register_file:registers|regs[0][31]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][30]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][29]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][28]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][27]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][26]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][25]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][24]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][23]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][22]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][21]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][20]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][19]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][18]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][17]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][16]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][15]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][14]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][13]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][12]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][11]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][10]                     ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][9]                      ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][8]                      ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][7]                      ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][6]                      ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][5]                      ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][4]                      ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][3]                      ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][2]                      ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][1]                      ; Stuck at GND due to stuck port clock_enable               ;
+; id_stage:id|register_file:registers|regs[0][0]                      ; Stuck at GND due to stuck port clock_enable               ;
+; Total Number of Removed Registers = 310                             ;                                                           ;
++---------------------------------------------------------------------+-----------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                                                                              ;
++-----------------------------------------------+---------------------------+------------------------------------------------------------------------------+
+; Register name                                 ; Reason for Removal        ; Registers Removed due to This Register                                       ;
++-----------------------------------------------+---------------------------+------------------------------------------------------------------------------+
+; id_ex_sep:sep2_3|immediate_out[0]             ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[22], id_ex_sep:sep2_3|pc_out[18],              ;
+;                                               ; due to stuck port data_in ; id_ex_sep:sep2_3|pc_out[19], id_ex_sep:sep2_3|pc_out[20],                    ;
+;                                               ;                           ; id_ex_sep:sep2_3|pc_out[21]                                                  ;
+; if_stage:ifs|instruction_memory:im|stage1[31] ; Stuck at GND              ; if_stage:ifs|instruction_memory:im|stage2[31], if_stage:ifs|instruction[31], ;
+;                                               ; due to stuck port data_in ; if_id_sep:sep1_2|inst_out[31]                                                ;
+; if_stage:ifs|instruction_memory:im|stage1[8]  ; Stuck at GND              ; if_stage:ifs|instruction_memory:im|stage2[8], if_stage:ifs|instruction[8],   ;
+;                                               ; due to stuck port data_in ; if_id_sep:sep1_2|inst_out[8]                                                 ;
+; if_stage:ifs|instruction_memory:im|stage1[11] ; Stuck at GND              ; if_stage:ifs|instruction_memory:im|stage2[11], if_stage:ifs|instruction[11], ;
+;                                               ; due to stuck port data_in ; if_id_sep:sep1_2|inst_out[11]                                                ;
+; if_stage:ifs|instruction_memory:im|stage1[12] ; Stuck at GND              ; if_stage:ifs|instruction_memory:im|stage2[12], if_stage:ifs|instruction[12], ;
+;                                               ; due to stuck port data_in ; if_id_sep:sep1_2|inst_out[12]                                                ;
+; if_stage:ifs|instruction_memory:im|stage1[13] ; Stuck at GND              ; if_stage:ifs|instruction_memory:im|stage2[13], if_stage:ifs|instruction[13], ;
+;                                               ; due to stuck port data_in ; if_id_sep:sep1_2|inst_out[13]                                                ;
+; if_stage:ifs|instruction_memory:im|stage1[14] ; Stuck at GND              ; if_stage:ifs|instruction_memory:im|stage2[14], if_stage:ifs|instruction[14], ;
+;                                               ; due to stuck port data_in ; if_id_sep:sep1_2|inst_out[14]                                                ;
+; if_stage:ifs|instruction_memory:im|stage1[16] ; Stuck at GND              ; if_stage:ifs|instruction_memory:im|stage2[16], if_stage:ifs|instruction[16], ;
+;                                               ; due to stuck port data_in ; if_id_sep:sep1_2|inst_out[16]                                                ;
+; if_stage:ifs|instruction_memory:im|stage1[18] ; Stuck at GND              ; if_stage:ifs|instruction_memory:im|stage2[18], if_stage:ifs|instruction[18], ;
+;                                               ; due to stuck port data_in ; if_id_sep:sep1_2|inst_out[18]                                                ;
+; if_stage:ifs|instruction_memory:im|stage1[19] ; Stuck at GND              ; if_stage:ifs|instruction_memory:im|stage2[19], if_stage:ifs|instruction[19], ;
+;                                               ; due to stuck port data_in ; if_id_sep:sep1_2|inst_out[19]                                                ;
+; if_stage:ifs|instruction_memory:im|stage1[23] ; Stuck at GND              ; if_stage:ifs|instruction_memory:im|stage2[23], if_stage:ifs|instruction[23], ;
+;                                               ; due to stuck port data_in ; if_id_sep:sep1_2|inst_out[23]                                                ;
+; if_stage:ifs|instruction_memory:im|stage1[24] ; Stuck at GND              ; if_stage:ifs|instruction_memory:im|stage2[24], if_stage:ifs|instruction[24], ;
+;                                               ; due to stuck port data_in ; if_id_sep:sep1_2|inst_out[24]                                                ;
+; if_stage:ifs|instruction_memory:im|stage1[25] ; Stuck at GND              ; if_stage:ifs|instruction_memory:im|stage2[25], if_stage:ifs|instruction[25], ;
+;                                               ; due to stuck port data_in ; if_id_sep:sep1_2|inst_out[25]                                                ;
+; if_stage:ifs|instruction_memory:im|stage1[26] ; Stuck at GND              ; if_stage:ifs|instruction_memory:im|stage2[26], if_stage:ifs|instruction[26], ;
+;                                               ; due to stuck port data_in ; if_id_sep:sep1_2|inst_out[26]                                                ;
+; if_stage:ifs|instruction_memory:im|stage1[27] ; Stuck at GND              ; if_stage:ifs|instruction_memory:im|stage2[27], if_stage:ifs|instruction[27], ;
+;                                               ; due to stuck port data_in ; if_id_sep:sep1_2|inst_out[27]                                                ;
+; if_stage:ifs|instruction_memory:im|stage1[28] ; Stuck at GND              ; if_stage:ifs|instruction_memory:im|stage2[28], if_stage:ifs|instruction[28], ;
+;                                               ; due to stuck port data_in ; if_id_sep:sep1_2|inst_out[28]                                                ;
+; if_stage:ifs|instruction_memory:im|stage1[29] ; Stuck at GND              ; if_stage:ifs|instruction_memory:im|stage2[29], if_stage:ifs|instruction[29], ;
+;                                               ; due to stuck port data_in ; if_id_sep:sep1_2|inst_out[29]                                                ;
+; if_stage:ifs|instruction_memory:im|stage1[30] ; Stuck at GND              ; if_stage:ifs|instruction_memory:im|stage2[30], if_stage:ifs|instruction[30], ;
+;                                               ; due to stuck port data_in ; if_id_sep:sep1_2|inst_out[30]                                                ;
+; id_ex_sep:sep2_3|sr2_data_out[22]             ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[17], id_ex_sep:sep2_3|pc_out[17]               ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|sr2_data_out[20]             ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[16], id_ex_sep:sep2_3|pc_out[16]               ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|sr2_data_out[18]             ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[15], id_ex_sep:sep2_3|pc_out[15]               ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|sr2_data_out[16]             ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[14], id_ex_sep:sep2_3|pc_out[14]               ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|sr2_data_out[14]             ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[13], id_ex_sep:sep2_3|pc_out[13]               ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|sr2_data_out[10]             ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[11], id_ex_sep:sep2_3|pc_out[11]               ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|sr2_data_out[8]              ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[10], id_ex_sep:sep2_3|pc_out[10]               ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|sr2_data_out[6]              ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[9], id_ex_sep:sep2_3|pc_out[9]                 ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|sr2_data_out[4]              ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[8], id_ex_sep:sep2_3|pc_out[8]                 ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|sr2_data_out[12]             ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[12], id_ex_sep:sep2_3|pc_out[12]               ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|sr2_data_out[2]              ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[7], id_ex_sep:sep2_3|pc_out[7]                 ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|sr2_data_out[0]              ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[6], id_ex_sep:sep2_3|pc_out[6]                 ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|immediate_out[2]             ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[23]                                            ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|immediate_out[4]             ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[24]                                            ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|immediate_out[6]             ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[25]                                            ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|immediate_out[8]             ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[26]                                            ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|immediate_out[10]            ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[27]                                            ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|immediate_out[12]            ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[28]                                            ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|immediate_out[14]            ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[29]                                            ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|immediate_out[16]            ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[30]                                            ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|immediate_out[18]            ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[31]                                            ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|immediate_out[20]            ; Stuck at GND              ; id_ex_sep:sep2_3|pc_out[0]                                                   ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|immediate_out[22]            ; Stuck at GND              ; id_ex_sep:sep2_3|pc_out[1]                                                   ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|immediate_out[24]            ; Stuck at GND              ; id_ex_sep:sep2_3|pc_out[2]                                                   ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|immediate_out[26]            ; Stuck at GND              ; id_ex_sep:sep2_3|pc_out[3]                                                   ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|immediate_out[28]            ; Stuck at GND              ; id_ex_sep:sep2_3|pc_out[4]                                                   ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|immediate_out[30]            ; Stuck at GND              ; id_ex_sep:sep2_3|pc_out[5]                                                   ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|sr2_data_out[30]             ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[21]                                            ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|sr2_data_out[28]             ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[20]                                            ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|sr2_data_out[26]             ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[19]                                            ;
+;                                               ; due to stuck port data_in ;                                                                              ;
+; id_ex_sep:sep2_3|sr2_data_out[24]             ; Stuck at GND              ; id_ex_sep:sep2_3|sr1_data_out[18]                                            ;
+;                                               ; due to stuck port data_in ;                                                                              ;
++-----------------------------------------------+---------------------------+------------------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 1130  ;
+; Number of registers using Synchronous Clear  ; 42    ;
+; Number of registers using Synchronous Load   ; 30    ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 994   ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                      ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------+
+; 8:1                ; 32 bits   ; 160 LEs       ; 160 LEs              ; 0 LEs                  ; No         ; |main|id_stage:id|register_file:registers|Mux40 ;
+; 32:1               ; 32 bits   ; 672 LEs       ; 672 LEs              ; 0 LEs                  ; No         ; |main|id_stage:id|register_file:registers|Mux82 ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex_sep:sep2_3"                                                                                                                                  ;
++------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------------------------+
+; Port       ; Type   ; Severity ; Details                                                                                                                                      ;
++------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------------------------+
+; ignore_in  ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; ignore_out ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed.                                     ;
++------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; arriav_ff             ; 1130                        ;
+;     ENA               ; 994                         ;
+;     SCLR              ; 42                          ;
+;     SLD               ; 30                          ;
+;     plain             ; 64                          ;
+; arriav_lcell_comb     ; 640                         ;
+;     arith             ; 62                          ;
+;         1 data inputs ; 55                          ;
+;         2 data inputs ; 1                           ;
+;         3 data inputs ; 4                           ;
+;         5 data inputs ; 2                           ;
+;     extend            ; 2                           ;
+;         7 data inputs ; 2                           ;
+;     normal            ; 576                         ;
+;         0 data inputs ; 2                           ;
+;         1 data inputs ; 1                           ;
+;         2 data inputs ; 39                          ;
+;         3 data inputs ; 71                          ;
+;         4 data inputs ; 37                          ;
+;         5 data inputs ; 95                          ;
+;         6 data inputs ; 331                         ;
+; boundary_port         ; 528                         ;
+;                       ;                             ;
+; Max LUT depth         ; 5.10                        ;
+; Average LUT depth     ; 3.22                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:00     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Mon Dec  8 12:08:02 2025
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off main -c main
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 14 of the 14 processors detected
+Info (12021): Found 11 design units, including 11 entities, in source file main.sv
+    Info (12023): Found entity 1: reg32 File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 11
+    Info (12023): Found entity 2: register_file File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 22
+    Info (12023): Found entity 3: instructions File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 37
+    Info (12023): Found entity 4: instruction_memory File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 55
+    Info (12023): Found entity 5: immediate_generator File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 76
+    Info (12023): Found entity 6: if_stage File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 99
+    Info (12023): Found entity 7: if_id_sep File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 118
+    Info (12023): Found entity 8: id_stage File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 138
+    Info (12023): Found entity 9: id_ex_sep File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 166
+    Info (12023): Found entity 10: ex_stage File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 197
+    Info (12023): Found entity 11: main File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 226
+Info (12127): Elaborating entity "main" for the top level hierarchy
+Info (12128): Elaborating entity "if_stage" for hierarchy "if_stage:ifs" File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 249
+Info (12128): Elaborating entity "instruction_memory" for hierarchy "if_stage:ifs|instruction_memory:im" File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 108
+Info (12128): Elaborating entity "instructions" for hierarchy "if_stage:ifs|instruction_memory:im|instructions:imod" File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 65
+Info (12128): Elaborating entity "if_id_sep" for hierarchy "if_id_sep:sep1_2" File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 256
+Info (12128): Elaborating entity "id_stage" for hierarchy "id_stage:id" File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 266
+Info (12128): Elaborating entity "register_file" for hierarchy "id_stage:id|register_file:registers" File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 155
+Info (12128): Elaborating entity "immediate_generator" for hierarchy "id_stage:id|immediate_generator:imd_gen" File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 159
+Info (12128): Elaborating entity "id_ex_sep" for hierarchy "id_ex_sep:sep2_3" File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 276
+Info (12128): Elaborating entity "ex_stage" for hierarchy "ex_stage:ex" File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 281
+Warning (12241): 1 hierarchies have connectivity warnings - see the Connectivity Checks report folder
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "immediate[4]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[5]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[6]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[7]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[8]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[9]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[10]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[12]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[13]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[14]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[16]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[18]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[19]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[20]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[21]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[22]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[23]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[24]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[25]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[26]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[27]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[28]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[29]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[30]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "immediate[31]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 232
+    Warning (13410): Pin "if_inst[8]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "if_inst[11]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "if_inst[12]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "if_inst[13]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "if_inst[14]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "if_inst[16]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "if_inst[18]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "if_inst[19]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "if_inst[23]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "if_inst[24]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "if_inst[25]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "if_inst[26]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "if_inst[27]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "if_inst[28]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "if_inst[29]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "if_inst[30]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "if_inst[31]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "id_inst[8]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "id_inst[11]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "id_inst[12]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "id_inst[13]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "id_inst[14]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "id_inst[16]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "id_inst[18]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "id_inst[19]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "id_inst[23]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "id_inst[24]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "id_inst[25]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "id_inst[26]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "id_inst[27]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "id_inst[28]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "id_inst[29]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "id_inst[30]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "id_inst[31]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 234
+    Warning (13410): Pin "ex_inst[0]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[1]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[2]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[3]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[4]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[5]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[6]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[7]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[8]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[9]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[10]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[11]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[12]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[13]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[14]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[15]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[16]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[17]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[18]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[19]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[20]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[21]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[22]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[23]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[24]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[25]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[26]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[27]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[28]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[29]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[30]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_inst[31]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[0]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[1]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[2]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[3]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[4]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[5]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[6]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[7]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[8]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[9]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[10]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[11]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[12]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[13]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[14]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[15]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[16]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[17]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[18]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[19]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[20]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[21]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[22]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[23]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[24]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[25]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[26]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[27]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[28]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[29]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[30]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_pc[31]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[0]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[1]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[2]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[3]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[4]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[5]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[6]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[7]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[8]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[9]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[10]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[11]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[12]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[13]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[14]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[15]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[16]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[17]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[18]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[19]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[20]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[21]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[22]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[23]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[24]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[25]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[26]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[27]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[28]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[29]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[30]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr1[31]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[0]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[1]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[2]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[3]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[4]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[5]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[6]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[7]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[8]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[9]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[10]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[11]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[12]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[13]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[14]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[15]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[16]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[17]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[18]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[19]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[20]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[21]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[22]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[23]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[24]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[25]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[26]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[27]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[28]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[29]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[30]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_sr2[31]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[0]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[1]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[2]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[3]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[4]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[5]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[6]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[7]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[8]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[9]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[10]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[11]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[12]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[13]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[14]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[15]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[16]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[17]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[18]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[19]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[20]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[21]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[22]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[23]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[24]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[25]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[26]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[27]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[28]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[29]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[30]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_imd[31]" is stuck at GND File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[0]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[1]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[2]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[3]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[4]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[5]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[6]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[7]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[8]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[9]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[10]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[11]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[12]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[13]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[14]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[15]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[16]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[17]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[18]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[19]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[20]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[21]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[22]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[23]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[24]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[25]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[26]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[27]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[28]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[29]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[30]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+    Warning (13410): Pin "ex_ula_res[31]" is stuck at VCC File: /home/rafa/tudo/materias/oac/teste/main.sv Line: 235
+Info (286030): Timing-Driven Synthesis is running
+Info (144001): Generated suppressed messages file /home/rafa/tudo/materias/oac/teste/output_files/main.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 2255 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 43 input pins
+    Info (21059): Implemented 485 output pins
+    Info (21061): Implemented 1727 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 254 warnings
+    Info: Peak virtual memory: 580 megabytes
+    Info: Processing ended: Mon Dec  8 12:08:08 2025
+    Info: Elapsed time: 00:00:06
+    Info: Total CPU time (on all processors): 00:00:17
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in /home/rafa/tudo/materias/oac/teste/output_files/main.map.smsg.
+
+
