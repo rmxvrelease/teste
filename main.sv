@@ -20,7 +20,7 @@ endmodule
 
 
 module register_file(
-  input logic clk,
+  input logic clk, we,
   // Source Register 1, 2, Debug Register, Write Register
   input logic [4:0] sr1, sr2, dr, wr,
   input logic [31:0] write_data,
@@ -30,7 +30,7 @@ module register_file(
   assign sr1_data = regs[sr1];
   assign sr2_data = regs[sr2];
   assign dr_data = regs[dr];
-  always @(posedge clk) if (|wr) regs[wr] <= write_data;
+  always @(posedge clk) if (|wr & we) regs[wr] <= write_data;
 endmodule
 
 
@@ -41,35 +41,50 @@ module instructions(
   always_comb begin
     case (add[31:2])
       31'b000: instruction <= 31'h00328293;
-      31'b001: instruction <= 31'h00428293;
-      31'b010: instruction <= 31'h00628463;
-      31'b011: instruction <= 31'h00528463;
-      31'b100: instruction <= 31'h000002ef;
+      31'b001: instruction <= 31'h00328293;
+      31'b010: instruction <= 31'h00428293;
+      31'b011: instruction <= 31'h00628463;
+      31'b100: instruction <= 31'h00528463;
       31'b101: instruction <= 31'h000002ef;
+      31'b110: instruction <= 31'h000002ef;
       default: instruction <= 31'b0;
     endcase
   end
 endmodule
-
 
 module instruction_memory(
   input logic clk,
   input logic [31:0] address,
   output logic [31:0] instruction
 );
-  wire [31:0] m_out;
-  reg [31:0] stage1, stage2;
-  instructions imod(
-    .add(address),
-    .instruction(m_out)
-  );
+    wire [31:0] m_out;
+    reg [31:0] stage1, stage2;
+    instructions imod(
+        .add(address),
+        .instruction(m_out)
+    );
 
-  always @(posedge clk) begin
-    stage2 = stage1;
-    stage1 = m_out;
-  end
+    always @(posedge clk) begin
+        stage2 = stage1;
+        stage1 = m_out;
+    end
 
-  assign instruction = stage2;
+    assign instruction = stage2;
+endmodule
+
+
+module data_memory(
+    input logic clk, write_enable,
+    input logic [31:0] address, write_data,
+    output logic [31:0] mem_out
+);
+    logic [31:0] stage1;
+    reg [31:0] regs [31:0];
+    always @(posedge clk) begin
+        if (write_enable) regs[address[6:2]] <= write_data;
+        mem_out = stage1;
+        stage1 = regs[address[6:2]];
+    end
 endmodule
 
 
@@ -106,12 +121,13 @@ module if_stage(
 );
   reg [31:0] pc, in_mem, out_mem;
   instruction_memory im(.clk(fast_clk), .address(in_mem), .instruction(out_mem));
-  always @(posedge clk) begin
-    instruction <= out_mem;
-    cur_pc = pc;
+  assign instruction = out_mem;
+
+always @(posedge clk) begin
     pc = pc_manual ? custom_pc_address : pc + 4;
+    cur_pc = pc;
     in_mem = pc;
-  end
+end
 endmodule
 
 
@@ -136,7 +152,7 @@ endmodule
 
 
 module id_stage(
-  input logic clk,
+  input logic clk, write_enable,
   input logic [31:0] instruction, pc,
   input logic [31:0] reg_write_data,
   input logic [4:0] debug_register, write_register,
@@ -150,6 +166,7 @@ module id_stage(
     .sr2(instruction[24:20]),
     .dr(debug_register),
     .wr(write_register),
+    .we(write_enable),
     .write_data(reg_write_data),
     .sr1_data(sr1_data), .sr2_data(sr2_data), .dr_data(dr_data)
   );
@@ -176,7 +193,7 @@ module id_ex_sep(
   output logic ignore_out
 );
     always @(posedge clk) begin
-        if (ignore_in) begin
+        if (~ignore_in) begin
             instruction_out <= instruction_in;
             pc_out <= pc_in;
             sr1_data_out <= sr1_data_in;
@@ -222,18 +239,101 @@ module ex_stage(
 endmodule
 
 
+module ex_mem_sep(
+    input logic clk, ignore_in,
+    input logic [31:0] instruction_in, pc_in, ula_res_in, sr2_in,
+    output logic [31:0] instruction_out, pc_out, ula_res_out, sr2_out,
+    output logic ignore_out
+);
+    always @(posedge clk) begin
+        if (~ignore_in) begin
+            instruction_out <= instruction_in;
+            pc_out <= pc_in;
+            ula_res_out <= ula_res_in;
+            sr2_out <= sr2_in;
+        end else begin
+            instruction_out <= 0;
+            pc_out <= 0;
+            ula_res_out <= 0;
+            sr2_out <= 0;
+        end
+        ignore_out <= ignore_in;
+    end
+endmodule
+
+
+module mem_stage(
+    input logic clk_fast,
+    input logic [31:0] instruction, pc, sr2, ula_res,
+    output logic [31:0] mem_out,
+    output logic write_enable
+);
+    data_memory dmmem(
+        .clk(clk_fast), .write_enable(write_enable),
+        .address(ula_res), .write_data(sr2),
+        .mem_out(mem_out)
+    );
+    assign write_enable = instruction[6:0] == SW_OPCODE;
+endmodule
+
+
+module mem_wr_sep(
+    input logic clk, ignore_in,
+    input logic [31:0] instruction_in, pc_in, ula_res_in, mem_res_in,
+    output logic [31:0] instruction_out, pc_out, ula_res_out, mem_res_out,
+    output logic ignore_out
+);
+    always @(posedge clk) begin
+        if (~ignore_in) begin
+            instruction_out <= instruction_in;
+            pc_out <= pc_in;
+            ula_res_out <= ula_res_in;
+            mem_res_out <= mem_res_in;
+        end else begin
+            instruction_out <= 0;
+            pc_out <= 0;
+            ula_res_out <= 0;
+            mem_res_out <= 0;
+        end
+        ignore_out <= ignore_in;
+    end
+endmodule
+
+module wr_stage(
+    input logic [31:0] instruction, pc, ula_res, mem_res,
+    output logic [31:0] reg_write_data,
+    output logic [4:0] reg_write_dest,
+    output logic write_reg
+);
+    assign reg_write_dest = instruction[11:7];
+    assign reg_write_data = (instruction[6:0] == LW_OPCODE) ? mem_res : ula_res;
+    always @(*) begin
+        case (instruction[6:0])
+            LW_OPCODE, R_TYPE_OPCODE,
+            LUI_OPCODE, ADDI_OPCODE,
+            JALR_OPCODE, JAL_OPCODE: write_reg <= 1;
+            default: write_reg <= 0;
+        endcase
+    end
+endmodule
+
 
 module main(
   input logic fast_clk,
-  input logic [4:0] debug_register, write_register,
-  input logic [31:0] reg_write_data,
+  input logic [4:0] debug_register,
   output logic clk,
   output logic pc_manual, shall_branch, shall_jump,
   output logic [31:0] immediate, jump_addr,
   output logic [31:0] sr1_data, sr2_data, dr_data,
   output logic [31:0] if_pc, if_inst, id_inst, id_pc,
   output logic [31:0] ex_inst, ex_pc, ex_sr1, ex_sr2, ex_imd, ex_ula_res,
-  output logic if_ignored
+  output logic [31:0] mem_inst, mem_pc, mem_sr2, mem_ula_res,
+  output logic [31:0] wr_inst, wr_pc, wr_ula_res, wr_mem_res,
+  output logic mem_write_enable,
+  output logic if_ignored, id_ignored, ex_ignored, mem_ignored,
+  output logic [4:0] write_register,
+  output logic [31:0] reg_write_data, mem_out,
+  output logic reg_write_enable
 );
     assign pc_manual = shall_branch || shall_jump;
     initial clk = 0;
@@ -256,7 +356,7 @@ module main(
     );
 
     id_stage id(
-        .clk(clk),
+        .clk(clk), .write_enable(reg_write_enable),
         .instruction(id_inst), .pc(id_pc),
         .reg_write_data(reg_write_data),
         .debug_register(debug_register), .write_register(write_register),
@@ -267,16 +367,42 @@ module main(
 
     id_ex_sep sep2_3(
         .clk(clk),
-        .instruction_in(id_inst), .pc_in(id_pc),
+        .instruction_in(id_inst), .pc_in(id_pc), .ignore_in(if_ignored),
         .sr1_data_in(sr1_data), .sr2_data_in(sr2_data),
         .immediate_in(immediate),
         .instruction_out(ex_inst), .pc_out(ex_pc),
         .sr1_data_out(ex_sr1), .sr2_data_out(ex_sr2),
-        .immediate_out(ex_imd)
+        .immediate_out(ex_imd), .ignore_out(id_ignored)
     );
 
     ex_stage ex(
         .sr1(ex_sr1), .sr2(ex_sr2), .instruction(ex_inst), .pc(ex_pc), .immediate(ex_imd),
         .ula_result(ex_ula_res)
+    );
+
+    ex_mem_sep sep3_4(
+        .clk(clk),
+        .instruction_in(ex_inst), .pc_in(ex_pc), .ula_res_in(ex_ula_res), .sr2_in(ex_sr2), .ignore_in(id_ignored),
+        .instruction_out(mem_inst), .pc_out(mem_pc), .ula_res_out(mem_ula_res), .sr2_out(mem_sr2), .ignore_out(ex_ignored)
+    );
+
+    mem_stage mem(
+        .clk_fast(fast_clk),
+        .instruction(mem_inst), .pc(mem_pc), .sr2(mem_sr2), .ula_res(mem_ula_res),
+        .mem_out(mem_out), .write_enable(mem_write_enable)
+    );
+
+    mem_wr_sep sep4_5(
+        .clk(clk), .ignore_in(ex_ignored),
+        .instruction_in(mem_inst), .pc_in(mem_pc), .ula_res_in(mem_ula_res), .mem_res_in(mem_out),
+        .instruction_out(wr_inst), .pc_out(wr_pc), .ula_res_out(wr_ula_res), .mem_res_out(wr_mem_res),
+        .ignore_out(mem_ignored)
+    );
+
+    wr_stage wr(
+        .instruction(wr_inst), .pc(wr_pc), .ula_res(wr_ula_res), .mem_res(wr_mem_res),
+        .reg_write_data(reg_write_data),
+        .reg_write_dest(write_register),
+        .write_reg(reg_write_enable)
     );
 endmodule

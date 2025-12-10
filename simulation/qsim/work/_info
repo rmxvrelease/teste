@@ -10,48 +10,48 @@ z2
 cModel Technology
 Z0 d/home/rafa/tudo/materias/oac/teste/simulation/qsim
 vmain
-!s110 1764947902
-Z1 VDg1SIo80bB@j0V0VzS_@n1
+Z1 !s110 1765375246
+Z2 VDg1SIo80bB@j0V0VzS_@n1
 r1
 !s85 0
 2main.vo
 !i10b 1
-!s100 dL_G^=1He;MPA`dJiMKcN3
-I`V1:kVXdE6@iMoUTH^io<3
+!s100 4T6H2;A<fTaSXf9dUWYmh3
+IFA2oHfK8:]?R]7JHRh1^b2
 R0
-w1764947902
+w1765375246
 8main.vo
 Fmain.vo
-!i122 111
-L0 32 43053
-Z2 OL;L;2025.2;82
+!i122 131
+L0 32 35597
+Z3 OL;L;2025.2;82
 31
-Z3 !s108 1764947902.000000
+Z4 !s108 1765375246.000000
 !s107 main.vo|
 !s90 -work|work|main.vo|
 !i113 0
-Z4 o-work work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
-Z5 tCvgOpt 0
+Z5 o-work work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z6 tCvgOpt 0
 vmain_vlg_vec_tst
-!s110 1764947903
 R1
+R2
 r1
 !s85 0
 2simulation.vwf.vt
 !i10b 1
-!s100 9flHK6m9ziWz[bf=RBHSM1
-IgzaTTHe>?h>=gQBDoVCek0
+!s100 F?KG3QiRWJfXfnBU0F8Ik1
+IY;H@5G:g=zJ=ZA>AEl7OR1
 R0
-w1764947900
+w1765375245
 8simulation.vwf.vt
 Fsimulation.vwf.vt
-!i122 112
-L0 30 268
-R2
-31
+!i122 132
+L0 30 129
 R3
+31
+R4
 !s107 simulation.vwf.vt|
 !s90 -work|work|simulation.vwf.vt|
 !i113 0
-R4
 R5
+R6

@@ -2,28 +2,28 @@
 # ** Warning: (vlib-34) Library already exists at "work".
 # Errors: 0, Warnings: 1
 # Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 12:18:22 on Dec 05,2025
+# Start time: 11:00:46 on Dec 10,2025
 # vlog -work work main.vo 
 # ** Note: (vlog-220) '/home/rafa/tudo/bin/quartus/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
 # -- Compiling module main
 # 
 # Top level modules:
 # 	main
-# End time: 12:18:22 on Dec 05,2025, Elapsed time: 0:00:00
+# End time: 11:00:46 on Dec 10,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 12:18:22 on Dec 05,2025
+# Start time: 11:00:46 on Dec 10,2025
 # vlog -work work simulation.vwf.vt 
 # ** Note: (vlog-220) '/home/rafa/tudo/bin/quartus/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
 # -- Compiling module main_vlg_vec_tst
 # 
 # Top level modules:
 # 	main_vlg_vec_tst
-# End time: 12:18:23 on Dec 05,2025, Elapsed time: 0:00:01
+# End time: 11:00:46 on Dec 10,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # ** Note: (vsim-220) '/home/rafa/tudo/bin/quartus/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
 # vsim -suppress 12110 -novopt -c -t 1ps -L cyclonev_ver -L altera_ver -L altera_mf_ver -L 220model_ver -L sgate_ver -L altera_lnsim_ver work.main_vlg_vec_tst 
-# Start time: 12:18:23 on Dec 05,2025
+# Start time: 11:00:46 on Dec 10,2025
 # ** Warning: (vsim-8891) All optimizations are disabled because the -novopt option is in effect. This will cause your simulation to run very slowly. If you are using this switch to preserve visibility for Debug or PLI features, please see the User's Manual section on Preserving Object Visibility with vopt. -novopt option is now deprecated and will be removed in future releases.
 # //  Questa Altera Starter FPGA Edition-64
 # //  Version 2025.2 linux_x86_64 May 31 2025
@@ -51,9 +51,16 @@
 # Loading cyclonev_ver.cyclonev_io_ibuf
 # Loading cyclonev_ver.cyclonev_lcell_comb
 # Loading altera_ver.dffeas
+# Loading cyclonev_ver.cyclonev_ram_block
+# Loading sv_std.std
+# Loading altera_lnsim_ver.generic_m10k
+# Loading altera_lnsim_ver.altera_lnsim_functions
+# Loading altera_lnsim_ver.common_28nm_ram_block
+# Loading altera_lnsim_ver.common_28nm_ram_register
+# Loading altera_lnsim_ver.common_28nm_ram_pulse_generator
 # Loading altera_ver.PRIM_GDFF_LOW
 # after#28
-# ** Note: $finish    : simulation.vwf.vt(77)
+# ** Note: $finish    : simulation.vwf.vt(117)
 #    Time: 1 us  Iteration: 0  Instance: /main_vlg_vec_tst
-# End time: 12:18:23 on Dec 05,2025, Elapsed time: 0:00:00
+# End time: 11:00:47 on Dec 10,2025, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 1

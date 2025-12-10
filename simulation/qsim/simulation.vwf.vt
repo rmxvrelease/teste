@@ -19,7 +19,7 @@
 // the top level entity of the current Quartus project .The user can use this   
 // testbench to simulate his design using a third-party simulation tool .       
 // *****************************************************************************
-// Generated on "12/05/2025 12:18:20"
+// Generated on "12/10/2025 11:00:45"
                                                                                 
 // Verilog Test Bench (with test vectors) for design :                          main
 // 
@@ -32,11 +32,17 @@ module main_vlg_vec_tst();
 // general purpose registers
 reg [4:0] debug_register;
 reg fast_clk;
-reg [31:0] reg_write_data;
-reg [4:0] write_register;
 // wires                                               
 wire clk;
 wire [31:0] dr_data;
+wire ex_ignored;
+wire [31:0] ex_imd;
+wire [31:0] ex_inst;
+wire [31:0] ex_pc;
+wire [31:0] ex_sr1;
+wire [31:0] ex_sr2;
+wire [31:0] ex_ula_res;
+wire id_ignored;
 wire [31:0] id_inst;
 wire [31:0] id_pc;
 wire if_ignored;
@@ -44,11 +50,25 @@ wire [31:0] if_inst;
 wire [31:0] if_pc;
 wire [31:0] immediate;
 wire [31:0] jump_addr;
+wire mem_ignored;
+wire [31:0] mem_inst;
+wire [31:0] mem_out;
+wire [31:0] mem_pc;
+wire [31:0] mem_sr2;
+wire [31:0] mem_ula_res;
+wire mem_write_enable;
 wire pc_manual;
+wire [31:0] reg_write_data;
+wire reg_write_enable;
 wire shall_branch;
 wire shall_jump;
 wire [31:0] sr1_data;
 wire [31:0] sr2_data;
+wire [31:0] wr_inst;
+wire [31:0] wr_mem_res;
+wire [31:0] wr_pc;
+wire [31:0] wr_ula_res;
+wire [4:0] write_register;
 
 // assign statements (if any)                          
 main i1 (
@@ -56,7 +76,15 @@ main i1 (
 	.clk(clk),
 	.debug_register(debug_register),
 	.dr_data(dr_data),
+	.ex_ignored(ex_ignored),
+	.ex_imd(ex_imd),
+	.ex_inst(ex_inst),
+	.ex_pc(ex_pc),
+	.ex_sr1(ex_sr1),
+	.ex_sr2(ex_sr2),
+	.ex_ula_res(ex_ula_res),
 	.fast_clk(fast_clk),
+	.id_ignored(id_ignored),
 	.id_inst(id_inst),
 	.id_pc(id_pc),
 	.if_ignored(if_ignored),
@@ -64,12 +92,24 @@ main i1 (
 	.if_pc(if_pc),
 	.immediate(immediate),
 	.jump_addr(jump_addr),
+	.mem_ignored(mem_ignored),
+	.mem_inst(mem_inst),
+	.mem_out(mem_out),
+	.mem_pc(mem_pc),
+	.mem_sr2(mem_sr2),
+	.mem_ula_res(mem_ula_res),
+	.mem_write_enable(mem_write_enable),
 	.pc_manual(pc_manual),
 	.reg_write_data(reg_write_data),
+	.reg_write_enable(reg_write_enable),
 	.shall_branch(shall_branch),
 	.shall_jump(shall_jump),
 	.sr1_data(sr1_data),
 	.sr2_data(sr2_data),
+	.wr_inst(wr_inst),
+	.wr_mem_res(wr_mem_res),
+	.wr_pc(wr_pc),
+	.wr_ula_res(wr_ula_res),
 	.write_register(write_register)
 );
 initial 
@@ -78,11 +118,17 @@ begin
 end 
 
 // fast_clk
-always
+initial
 begin
+	fast_clk = 1'b1;
+	# 10000;
+	repeat(49)
+	begin
+		fast_clk = 1'b0;
+		fast_clk = #10000 1'b1;
+		# 10000;
+	end
 	fast_clk = 1'b0;
-	fast_clk = #10000 1'b1;
-	#10000;
 end 
 // debug_register[ 4 ]
 initial
@@ -108,191 +154,6 @@ end
 initial
 begin
 	debug_register[0] = 1'b0;
-end 
-// reg_write_data[ 31 ]
-initial
-begin
-	reg_write_data[31] = 1'b0;
-end 
-// reg_write_data[ 30 ]
-initial
-begin
-	reg_write_data[30] = 1'b0;
-end 
-// reg_write_data[ 29 ]
-initial
-begin
-	reg_write_data[29] = 1'b0;
-end 
-// reg_write_data[ 28 ]
-initial
-begin
-	reg_write_data[28] = 1'b0;
-end 
-// reg_write_data[ 27 ]
-initial
-begin
-	reg_write_data[27] = 1'b0;
-end 
-// reg_write_data[ 26 ]
-initial
-begin
-	reg_write_data[26] = 1'b0;
-end 
-// reg_write_data[ 25 ]
-initial
-begin
-	reg_write_data[25] = 1'b0;
-end 
-// reg_write_data[ 24 ]
-initial
-begin
-	reg_write_data[24] = 1'b0;
-end 
-// reg_write_data[ 23 ]
-initial
-begin
-	reg_write_data[23] = 1'b0;
-end 
-// reg_write_data[ 22 ]
-initial
-begin
-	reg_write_data[22] = 1'b0;
-end 
-// reg_write_data[ 21 ]
-initial
-begin
-	reg_write_data[21] = 1'b0;
-end 
-// reg_write_data[ 20 ]
-initial
-begin
-	reg_write_data[20] = 1'b0;
-end 
-// reg_write_data[ 19 ]
-initial
-begin
-	reg_write_data[19] = 1'b0;
-end 
-// reg_write_data[ 18 ]
-initial
-begin
-	reg_write_data[18] = 1'b0;
-end 
-// reg_write_data[ 17 ]
-initial
-begin
-	reg_write_data[17] = 1'b0;
-end 
-// reg_write_data[ 16 ]
-initial
-begin
-	reg_write_data[16] = 1'b0;
-end 
-// reg_write_data[ 15 ]
-initial
-begin
-	reg_write_data[15] = 1'b0;
-end 
-// reg_write_data[ 14 ]
-initial
-begin
-	reg_write_data[14] = 1'b0;
-end 
-// reg_write_data[ 13 ]
-initial
-begin
-	reg_write_data[13] = 1'b0;
-end 
-// reg_write_data[ 12 ]
-initial
-begin
-	reg_write_data[12] = 1'b0;
-end 
-// reg_write_data[ 11 ]
-initial
-begin
-	reg_write_data[11] = 1'b0;
-end 
-// reg_write_data[ 10 ]
-initial
-begin
-	reg_write_data[10] = 1'b0;
-end 
-// reg_write_data[ 9 ]
-initial
-begin
-	reg_write_data[9] = 1'b0;
-end 
-// reg_write_data[ 8 ]
-initial
-begin
-	reg_write_data[8] = 1'b0;
-end 
-// reg_write_data[ 7 ]
-initial
-begin
-	reg_write_data[7] = 1'b0;
-end 
-// reg_write_data[ 6 ]
-initial
-begin
-	reg_write_data[6] = 1'b0;
-end 
-// reg_write_data[ 5 ]
-initial
-begin
-	reg_write_data[5] = 1'b0;
-end 
-// reg_write_data[ 4 ]
-initial
-begin
-	reg_write_data[4] = 1'b0;
-end 
-// reg_write_data[ 3 ]
-initial
-begin
-	reg_write_data[3] = 1'b0;
-end 
-// reg_write_data[ 2 ]
-initial
-begin
-	reg_write_data[2] = 1'b0;
-end 
-// reg_write_data[ 1 ]
-initial
-begin
-	reg_write_data[1] = 1'b0;
-end 
-// reg_write_data[ 0 ]
-initial
-begin
-	reg_write_data[0] = 1'b0;
-end 
-// write_register[ 4 ]
-initial
-begin
-	write_register[4] = 1'b0;
-end 
-// write_register[ 3 ]
-initial
-begin
-	write_register[3] = 1'b0;
-end 
-// write_register[ 2 ]
-initial
-begin
-	write_register[2] = 1'b0;
-end 
-// write_register[ 1 ]
-initial
-begin
-	write_register[1] = 1'b0;
-end 
-// write_register[ 0 ]
-initial
-begin
-	write_register[0] = 1'b0;
 end 
 endmodule
 
