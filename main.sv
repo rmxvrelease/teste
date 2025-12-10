@@ -39,15 +39,43 @@ module instructions(
   output logic [31:0] instruction
 );
   always_comb begin
-    case (add[31:2])
-      31'b000: instruction <= 31'h00328293;
-      31'b001: instruction <= 31'h00328293;
-      31'b010: instruction <= 31'h00428293;
-      31'b011: instruction <= 31'h00628463;
-      31'b100: instruction <= 31'h00528463;
-      31'b101: instruction <= 31'h000002ef;
-      31'b110: instruction <= 31'h000002ef;
-      default: instruction <= 31'b0;
+    case (add[7:2])
+        6'b000000: instruction <= 32'h100101b7;
+        6'b000001: instruction <= 32'h100101b7;
+        6'b000010: instruction <= 32'h00000013;
+        6'b000011: instruction <= 32'h00000013;
+        6'b000100: instruction <= 32'h00000013;
+        6'b000101: instruction <= 32'h0001a303;
+        6'b000110: instruction <= 32'h77700393;
+        6'b000111: instruction <= 32'h00000013;
+        6'b001000: instruction <= 32'h00000013;
+        6'b001001: instruction <= 32'h00000013;
+        6'b001010: instruction <= 32'h007372b3;
+        6'b001011: instruction <= 32'h007362b3;
+        6'b001100: instruction <= 32'h006382b3;
+        6'b001101: instruction <= 32'h406382b3;
+        6'b001110: instruction <= 32'h007322b3;
+        6'b001111: instruction <= 32'h0063a2b3;
+        6'b010000: instruction <= 32'h00000013;
+        6'b010001: instruction <= 32'h00000013;
+        6'b010010: instruction <= 32'h00000013;
+        6'b010011: instruction <= 32'h00028663;
+        6'b010100: instruction <= 32'heee00293;
+        6'b010101: instruction <= 32'h00c0006f;
+        6'b010110: instruction <= 32'h00c000ef;
+        6'b010111: instruction <= 32'hccc00293;
+        6'b011000: instruction <= 32'h0000006f;
+        6'b011001: instruction <= 32'h07f00293;
+        6'b011010: instruction <= 32'h00000013;
+        6'b011011: instruction <= 32'h00000013;
+        6'b011100: instruction <= 32'h00000013;
+        6'b011101: instruction <= 32'h0051a223;
+        6'b011110: instruction <= 32'h00000013;
+        6'b011111: instruction <= 32'h00000013;
+        6'b100000: instruction <= 32'h0001a283;
+        6'b100001: instruction <= 32'h0041a283;
+        6'b100010: instruction <= 32'h00008067;
+        default: instruction <= 31'b0;
     endcase
   end
 endmodule
@@ -80,6 +108,7 @@ module data_memory(
 );
     logic [31:0] stage1;
     reg [31:0] regs [31:0];
+    initial regs[0] <= 32'hFFFFFF0F;
     always @(posedge clk) begin
         if (write_enable) regs[address[6:2]] <= write_data;
         mem_out = stage1;

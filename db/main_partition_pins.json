@@ -36,7 +36,47 @@
 					"strict" : false
 				},
 				{
+					"name" : "immediate[4]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[5]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[6]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[7]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[8]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[9]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[10]",
+					"strict" : false
+				},
+				{
 					"name" : "immediate[11]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[12]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[13]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[14]",
 					"strict" : false
 				},
 				{
@@ -44,7 +84,67 @@
 					"strict" : false
 				},
 				{
+					"name" : "immediate[16]",
+					"strict" : false
+				},
+				{
 					"name" : "immediate[17]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[18]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[19]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[20]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[21]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[22]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[23]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[24]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[25]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[26]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[27]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[28]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[29]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[30]",
+					"strict" : false
+				},
+				{
+					"name" : "immediate[31]",
 					"strict" : false
 				},
 				{
@@ -720,6 +820,10 @@
 					"strict" : false
 				},
 				{
+					"name" : "if_inst[8]",
+					"strict" : false
+				},
+				{
 					"name" : "if_inst[9]",
 					"strict" : false
 				},
@@ -728,7 +832,23 @@
 					"strict" : false
 				},
 				{
+					"name" : "if_inst[12]",
+					"strict" : false
+				},
+				{
+					"name" : "if_inst[13]",
+					"strict" : false
+				},
+				{
+					"name" : "if_inst[14]",
+					"strict" : false
+				},
+				{
 					"name" : "if_inst[15]",
+					"strict" : false
+				},
+				{
+					"name" : "if_inst[16]",
 					"strict" : false
 				},
 				{
@@ -745,6 +865,42 @@
 				},
 				{
 					"name" : "if_inst[22]",
+					"strict" : false
+				},
+				{
+					"name" : "if_inst[23]",
+					"strict" : false
+				},
+				{
+					"name" : "if_inst[24]",
+					"strict" : false
+				},
+				{
+					"name" : "if_inst[25]",
+					"strict" : false
+				},
+				{
+					"name" : "if_inst[26]",
+					"strict" : false
+				},
+				{
+					"name" : "if_inst[27]",
+					"strict" : false
+				},
+				{
+					"name" : "if_inst[28]",
+					"strict" : false
+				},
+				{
+					"name" : "if_inst[29]",
+					"strict" : false
+				},
+				{
+					"name" : "if_inst[30]",
+					"strict" : false
+				},
+				{
+					"name" : "if_inst[31]",
 					"strict" : false
 				},
 				{
@@ -780,6 +936,10 @@
 					"strict" : false
 				},
 				{
+					"name" : "id_inst[8]",
+					"strict" : false
+				},
+				{
 					"name" : "id_inst[9]",
 					"strict" : false
 				},
@@ -788,7 +948,23 @@
 					"strict" : false
 				},
 				{
+					"name" : "id_inst[12]",
+					"strict" : false
+				},
+				{
+					"name" : "id_inst[13]",
+					"strict" : false
+				},
+				{
+					"name" : "id_inst[14]",
+					"strict" : false
+				},
+				{
 					"name" : "id_inst[15]",
+					"strict" : false
+				},
+				{
+					"name" : "id_inst[16]",
 					"strict" : false
 				},
 				{
@@ -805,6 +981,42 @@
 				},
 				{
 					"name" : "id_inst[22]",
+					"strict" : false
+				},
+				{
+					"name" : "id_inst[23]",
+					"strict" : false
+				},
+				{
+					"name" : "id_inst[24]",
+					"strict" : false
+				},
+				{
+					"name" : "id_inst[25]",
+					"strict" : false
+				},
+				{
+					"name" : "id_inst[26]",
+					"strict" : false
+				},
+				{
+					"name" : "id_inst[27]",
+					"strict" : false
+				},
+				{
+					"name" : "id_inst[28]",
+					"strict" : false
+				},
+				{
+					"name" : "id_inst[29]",
+					"strict" : false
+				},
+				{
+					"name" : "id_inst[30]",
+					"strict" : false
+				},
+				{
+					"name" : "id_inst[31]",
 					"strict" : false
 				},
 				{
@@ -968,6 +1180,10 @@
 					"strict" : false
 				},
 				{
+					"name" : "ex_inst[8]",
+					"strict" : false
+				},
+				{
 					"name" : "ex_inst[9]",
 					"strict" : false
 				},
@@ -976,7 +1192,23 @@
 					"strict" : false
 				},
 				{
+					"name" : "ex_inst[12]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_inst[13]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_inst[14]",
+					"strict" : false
+				},
+				{
 					"name" : "ex_inst[15]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_inst[16]",
 					"strict" : false
 				},
 				{
@@ -993,6 +1225,42 @@
 				},
 				{
 					"name" : "ex_inst[22]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_inst[23]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_inst[24]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_inst[25]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_inst[26]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_inst[27]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_inst[28]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_inst[29]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_inst[30]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_inst[31]",
 					"strict" : false
 				},
 				{
@@ -1396,7 +1664,47 @@
 					"strict" : false
 				},
 				{
+					"name" : "ex_imd[4]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[5]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[6]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[7]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[8]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[9]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[10]",
+					"strict" : false
+				},
+				{
 					"name" : "ex_imd[11]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[12]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[13]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[14]",
 					"strict" : false
 				},
 				{
@@ -1404,7 +1712,67 @@
 					"strict" : false
 				},
 				{
+					"name" : "ex_imd[16]",
+					"strict" : false
+				},
+				{
 					"name" : "ex_imd[17]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[18]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[19]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[20]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[21]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[22]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[23]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[24]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[25]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[26]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[27]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[28]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[29]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[30]",
+					"strict" : false
+				},
+				{
+					"name" : "ex_imd[31]",
 					"strict" : false
 				},
 				{
@@ -1568,6 +1936,10 @@
 					"strict" : false
 				},
 				{
+					"name" : "mem_inst[8]",
+					"strict" : false
+				},
+				{
 					"name" : "mem_inst[9]",
 					"strict" : false
 				},
@@ -1576,7 +1948,23 @@
 					"strict" : false
 				},
 				{
+					"name" : "mem_inst[12]",
+					"strict" : false
+				},
+				{
+					"name" : "mem_inst[13]",
+					"strict" : false
+				},
+				{
+					"name" : "mem_inst[14]",
+					"strict" : false
+				},
+				{
 					"name" : "mem_inst[15]",
+					"strict" : false
+				},
+				{
+					"name" : "mem_inst[16]",
 					"strict" : false
 				},
 				{
@@ -1593,6 +1981,42 @@
 				},
 				{
 					"name" : "mem_inst[22]",
+					"strict" : false
+				},
+				{
+					"name" : "mem_inst[23]",
+					"strict" : false
+				},
+				{
+					"name" : "mem_inst[24]",
+					"strict" : false
+				},
+				{
+					"name" : "mem_inst[25]",
+					"strict" : false
+				},
+				{
+					"name" : "mem_inst[26]",
+					"strict" : false
+				},
+				{
+					"name" : "mem_inst[27]",
+					"strict" : false
+				},
+				{
+					"name" : "mem_inst[28]",
+					"strict" : false
+				},
+				{
+					"name" : "mem_inst[29]",
+					"strict" : false
+				},
+				{
+					"name" : "mem_inst[30]",
+					"strict" : false
+				},
+				{
+					"name" : "mem_inst[31]",
 					"strict" : false
 				},
 				{
@@ -2012,6 +2436,10 @@
 					"strict" : false
 				},
 				{
+					"name" : "wr_inst[8]",
+					"strict" : false
+				},
+				{
 					"name" : "wr_inst[9]",
 					"strict" : false
 				},
@@ -2020,7 +2448,23 @@
 					"strict" : false
 				},
 				{
+					"name" : "wr_inst[12]",
+					"strict" : false
+				},
+				{
+					"name" : "wr_inst[13]",
+					"strict" : false
+				},
+				{
+					"name" : "wr_inst[14]",
+					"strict" : false
+				},
+				{
 					"name" : "wr_inst[15]",
+					"strict" : false
+				},
+				{
+					"name" : "wr_inst[16]",
 					"strict" : false
 				},
 				{
@@ -2037,6 +2481,42 @@
 				},
 				{
 					"name" : "wr_inst[22]",
+					"strict" : false
+				},
+				{
+					"name" : "wr_inst[23]",
+					"strict" : false
+				},
+				{
+					"name" : "wr_inst[24]",
+					"strict" : false
+				},
+				{
+					"name" : "wr_inst[25]",
+					"strict" : false
+				},
+				{
+					"name" : "wr_inst[26]",
+					"strict" : false
+				},
+				{
+					"name" : "wr_inst[27]",
+					"strict" : false
+				},
+				{
+					"name" : "wr_inst[28]",
+					"strict" : false
+				},
+				{
+					"name" : "wr_inst[29]",
+					"strict" : false
+				},
+				{
+					"name" : "wr_inst[30]",
+					"strict" : false
+				},
+				{
+					"name" : "wr_inst[31]",
 					"strict" : false
 				},
 				{
@@ -2424,6 +2904,10 @@
 					"strict" : false
 				},
 				{
+					"name" : "mem_write_enable",
+					"strict" : false
+				},
+				{
 					"name" : "if_ignored",
 					"strict" : false
 				},
@@ -2441,6 +2925,10 @@
 				},
 				{
 					"name" : "write_register[0]",
+					"strict" : false
+				},
+				{
+					"name" : "write_register[1]",
 					"strict" : false
 				},
 				{
@@ -2712,7 +3200,7 @@
 					"strict" : false
 				},
 				{
-					"name" : "debug_register[0]",
+					"name" : "debug_register[4]",
 					"strict" : false
 				},
 				{
@@ -2724,11 +3212,11 @@
 					"strict" : false
 				},
 				{
-					"name" : "debug_register[1]",
+					"name" : "debug_register[0]",
 					"strict" : false
 				},
 				{
-					"name" : "debug_register[4]",
+					"name" : "debug_register[1]",
 					"strict" : false
 				},
 				{

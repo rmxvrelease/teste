@@ -19,7 +19,7 @@
 // the top level entity of the current Quartus project .The user can use this   
 // testbench to simulate his design using a third-party simulation tool .       
 // *****************************************************************************
-// Generated on "12/10/2025 11:00:45"
+// Generated on "12/10/2025 13:47:01"
                                                                                 
 // Verilog Test Bench (with test vectors) for design :                          main
 // 
@@ -121,12 +121,12 @@ end
 initial
 begin
 	fast_clk = 1'b1;
-	# 10000;
-	repeat(49)
+	# 5000;
+	repeat(99)
 	begin
 		fast_clk = 1'b0;
-		fast_clk = #10000 1'b1;
-		# 10000;
+		fast_clk = #5000 1'b1;
+		# 5000;
 	end
 	fast_clk = 1'b0;
 end 
@@ -143,7 +143,7 @@ end
 // debug_register[ 2 ]
 initial
 begin
-	debug_register[2] = 1'b0;
+	debug_register[2] = 1'b1;
 end 
 // debug_register[ 1 ]
 initial
@@ -153,7 +153,7 @@ end
 // debug_register[ 0 ]
 initial
 begin
-	debug_register[0] = 1'b0;
+	debug_register[0] = 1'b1;
 end 
 endmodule
 
